@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+coverage/
+
+# logs
+*.log
+log.txt
+
+# env
+.env
+.env.*
+
+# test artifacts
+test-results/
+playwright-report/
+
+# OS/editor
+.DS_Store
