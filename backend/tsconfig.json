@@ -6,7 +6,10 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "typeRoots": ["./types", "./node_modules/@types"]
+    "typeRoots": ["./types", "./node_modules/@types"],
+    "outDir": "./dist",
+    "rootDir": "./"
   },
-  "include": ["server.ts", "routes", "middlewares", "tests", "types"]
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

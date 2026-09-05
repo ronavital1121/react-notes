@@ -13,7 +13,7 @@ const app = express();
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
   exposedHeaders: ['X-Total-Count'],
 }));
 app.use((req, res, next) => {
