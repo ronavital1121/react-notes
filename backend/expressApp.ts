@@ -10,10 +10,22 @@ import { tokenExtractor, userExtractor } from './middlewares/tokenExtractor';
 
 const app = express();
 
+// Vercel gives every preview deploy a new random subdomain
+// (react-notes-<hash>-projects-c7dc.vercel.app), so allow any
+// origin from this Vercel project in addition to CORS_ORIGIN.
+const vercelPreviewOrigin = /^https:\/\/react-notes-[a-z0-9]+-projects-c7dc\.vercel\.app$/;
+const allowedOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
+
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    if (!origin || origin === allowedOrigin || vercelPreviewOrigin.test(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   exposedHeaders: ['X-Total-Count'],
 }));
 app.use((req, res, next) => {
