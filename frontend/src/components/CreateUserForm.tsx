@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../config';
 
 const CreateUserForm: React.FC = () => {
   const [name, setName] = useState('');
@@ -13,7 +14,7 @@ const CreateUserForm: React.FC = () => {
     e.preventDefault();
     setError(null);
 
-    const res = await fetch('http://localhost:3001/users', {
+    const res = await fetch(`${API_URL}/users`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, username, password }),

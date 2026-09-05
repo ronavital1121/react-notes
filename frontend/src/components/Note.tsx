@@ -4,6 +4,7 @@ import { useNotesDispatch } from '../contexts/NotesContext';
 import axios from 'axios';
 import { notify } from '../contexts/notify';
 import { useUser } from '../contexts/UserContext';
+import { API_URL } from '../config';
 
 const Note = ({ note }: { note: NoteType }) => {
   const dispatch = useNotesDispatch();
@@ -20,7 +21,7 @@ const Note = ({ note }: { note: NoteType }) => {
   const handleDelete = async () => {
     try {
       notify('Deleting note...', dispatch);
-      await axios.delete(`http://localhost:3001/notes/${note._id}`, config);
+      await axios.delete(`${API_URL}/notes/${note._id}`, config);
       dispatch({ type: 'DELETE_NOTE', payload: note._id });
       notify('Note deleted', dispatch);
     } catch (error) {
@@ -32,7 +33,7 @@ const Note = ({ note }: { note: NoteType }) => {
   const handleSave = async () => {
   try {
     const response = await axios.put(
-      `http://localhost:3001/notes/${note._id}`,
+      `${API_URL}/notes/${note._id}`,
       {
         title: note.title,
         content: editedContent

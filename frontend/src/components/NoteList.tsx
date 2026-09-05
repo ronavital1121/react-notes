@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNotesState, useNotesDispatch } from '../contexts/NotesContext';
 import { useUser } from '../contexts/UserContext';
 import { notify } from '../contexts/notify';
+import { API_URL } from '../config';
 import type { Note as NoteType } from '../contexts/NotesReducer';
 import Note from './Note';
 import Pagination from './Pagination';
@@ -43,7 +44,7 @@ const NoteList = () => {
       const responses = await Promise.all(
         pagesToFetch.map((page) =>
           axios
-            .get('http://localhost:3001/notes', {
+            .get(`${API_URL}/notes`, {
               params: { _page: page, _limit: POSTS_PER_PAGE },
               headers: { Accept: 'application/json' },
             })
@@ -106,7 +107,7 @@ const NoteList = () => {
     };
 
     try {
-      const response = await axios.post('http://localhost:3001/notes', newNote, {
+      const response = await axios.post(`${API_URL}/notes`, newNote, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',

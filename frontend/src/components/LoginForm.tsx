@@ -1,6 +1,7 @@
 import React, { useState,useEffect } from 'react';
 import { useUser } from '../contexts/UserContext';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../config';
 
 
 const LoginForm: React.FC = () => {
@@ -21,7 +22,7 @@ const LoginForm: React.FC = () => {
     setError(null);
 
     try {
-      const res = await fetch('http://localhost:3001/login', {
+      const res = await fetch(`${API_URL}/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
