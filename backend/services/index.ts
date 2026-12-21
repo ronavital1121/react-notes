@@ -11,7 +11,7 @@ export const getAllNotes = async (page: number, limit: number) => {
   const totalCount = await Note.countDocuments().exec();
 
   const notes = await Note.find()
-    .populate('user', 'name email') 
+    .populate('user', 'name') 
     .sort({ _id: -1 })
     .skip((page - 1) * limit)
     .limit(limit)
@@ -22,7 +22,7 @@ export const getAllNotes = async (page: number, limit: number) => {
 
 export const getNoteById = async (id: string) => {
   const note = await Note.findById(id)
-    .populate('user', 'name email')
+    .populate('user', 'name')
     .exec();
   if (!note) throw new Error('Note not found');
   return note;
@@ -53,7 +53,7 @@ export const updateNoteById = async (id: string, title: string, content: string,
   assertOwner(note, userId);
 
   const updatedNote = await Note.findByIdAndUpdate(id, { title, content }, { new: true })
-    .populate('user', 'name email')
+    .populate('user', 'name')
     .exec();
   if (!updatedNote) throw new Error('Note not found');
   return updatedNote;

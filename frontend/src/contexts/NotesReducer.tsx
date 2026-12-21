@@ -2,19 +2,17 @@
 interface User {
   _id: string;
   name: string;
-  email: string;
 } 
 
 export interface Author {
   name: string;
-  email: string;
 }
 
 export interface Note {
   _id: string;
   title: string;
   content: string;
-  user?: User;
+  user?: User | string | null;
   author: Author | null;  
 }
 

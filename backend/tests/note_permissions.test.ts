@@ -79,6 +79,30 @@ describe('Note permissions', () => {
     });
   });
 
+  it('never exposes email addresses', async () => {
+    const responses = [
+      await request(app).get('/notes'),
+      await request(app).get(`/notes/${noteId}`),
+      await request(app).get('/notes/by-index/0'),
+      await request(app).post('/notes').set(auth(ownerToken)).send(edit),
+      await request(app).put(`/notes/${noteId}`).set(auth(ownerToken)).send(edit),
+    ];
+    for (const res of responses) {
+      expect(res.statusCode).toBeLessThan(300);
+      expect(res.text).toContain(owner.name);
+      expect(res.text).not.toContain('@');
+    }
+  });
+
+  it('accepts requests from the live site and not from others', async () => {
+    const site = 'https://react-notes-ashen.vercel.app';
+    const allowed = await request(app).get('/notes').set('Origin', site);
+    expect(allowed.headers['access-control-allow-origin']).toBe(site);
+
+    const blocked = await request(app).get('/notes').set('Origin', 'https://example.com');
+    expect(blocked.headers['access-control-allow-origin']).toBeUndefined();
+  });
+
   it('returns 404 for a note that does not exist', async () => {
     const missing = new mongoose.Types.ObjectId().toString();
     expect((await request(app).delete(`/notes/${missing}`).set(auth(ownerToken))).statusCode).toBe(404);

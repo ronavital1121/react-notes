@@ -26,7 +26,7 @@ router.post(
     });
 
     const savedNote = await note.save();
-    const populatedNote = await savedNote.populate('user', 'name email');
+    const populatedNote = await savedNote.populate('user', 'name');
     res.status(201).json(populatedNote); 
 
   }

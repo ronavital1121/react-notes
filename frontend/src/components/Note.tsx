@@ -12,7 +12,9 @@ const Note = ({ note }: { note: NoteType }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedContent, setEditedContent] = useState(note.content);
 
- const canEdit = token && user?.email && user.email === note.author?.email;
+  // A new note has only the user's id; notes loaded from the server have the user object
+  const ownerId = typeof note.user === 'string' ? note.user : note.user?._id;
+  const canEdit = token && user?._id && user._id === ownerId;
 
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -61,7 +63,7 @@ const Note = ({ note }: { note: NoteType }) => {
     <div className="note" data-testid={note._id}>
       <h2>{note.title}</h2>
       <p>
-        Author: {note.author?.name ?? 'Unknown'} (email: {note.author?.email ?? 'N/A'})
+        Author: {note.author?.name ?? 'Unknown'}
       </p>
 
       {isEditing ? (

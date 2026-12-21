@@ -22,6 +22,14 @@ const noteSchema = new Schema<INote>({
     ref: 'User',
     required: true,
   },
+}, {
+  toJSON: {
+    // Notes are public, so never send the author's email address
+    transform: (_doc, ret: any) => {
+      if (ret.author) delete ret.author.email;
+      return ret;
+    },
+  },
 });
 
 export default mongoose.model<INote>('Note', noteSchema);

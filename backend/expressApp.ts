@@ -14,13 +14,16 @@ const app = express();
 // (react-notes-<hash>-projects-c7dc.vercel.app), so allow any
 // origin from this Vercel project in addition to CORS_ORIGIN.
 const vercelPreviewOrigin = /^https:\/\/react-notes-[a-z0-9]+-projects-c7dc\.vercel\.app$/;
-const allowedOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
+const allowedOrigins = [
+  'https://react-notes-ashen.vercel.app', // live site
+  process.env.CORS_ORIGIN || 'http://localhost:3000',
+];
 
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || origin === allowedOrigin || vercelPreviewOrigin.test(origin)) {
+    if (!origin || allowedOrigins.includes(origin) || vercelPreviewOrigin.test(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));

@@ -62,7 +62,7 @@ export const updateNoteById = async (req: Request, res: Response) => {
   }
   try {
     const updatedNote = await noteService.updateNoteById(id, title, content, req.user!.id);
-    const populatedNote = await updatedNote.populate('user', 'name email');
+    const populatedNote = await updatedNote.populate('user', 'name');
     res.status(200).json(populatedNote);
 
   } catch (err) {

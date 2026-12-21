@@ -100,10 +100,6 @@ const NoteList = () => {
     const newNote = {
       title: 'New Note',
       content: newNoteContent,
-      user: {
-        name: user.name,
-        email: user.email,
-      },
     };
 
     try {
