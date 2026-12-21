@@ -1,12 +1,11 @@
 # React Notes Platform
 
-A full-stack web application for creating, managing, and organizing notes with user authentication and real-time updates.
+A full-stack web application for creating, managing, and organizing notes with user authentication.
 
 ## 🚀 Features
 
 - **User Authentication**: Secure login and registration system
 - **Note Management**: Create, read, update, and delete notes
-- **Real-time Updates**: Live synchronization of notes across sessions
 - **Responsive Design**: Modern UI that works on desktop and mobile
 - **Pagination**: Efficient handling of large note collections
 - **Notifications**: User-friendly feedback system
@@ -39,7 +38,7 @@ A full-stack web application for creating, managing, and organizing notes with u
 ## 📁 Project Structure
 
 ```
-HW3_REACT/
+react-notes/
 ├── backend/                 # Backend server
 │   ├── config/             # Database configuration
 │   ├── controllers/        # Request handlers
@@ -74,8 +73,8 @@ HW3_REACT/
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd HW3_REACT
+   git clone https://github.com/ronavital1121/react-notes.git
+   cd react-notes
    ```
 
 2. **Install backend dependencies**
@@ -95,9 +94,9 @@ HW3_REACT/
    Create a `.env` file in the backend directory:
    ```env
    PORT=3001
-   MONGODB_URI=mongodb://localhost:27017/notes-platform
+   MONGO_URI=mongodb://localhost:27017/notesDB
    JWT_SECRET=your-secret-key-here
-   NODE_ENV=development
+   NODE_ENV=dev
    ```
 
 ### Running the Application
@@ -114,7 +113,7 @@ HW3_REACT/
    cd frontend
    npm run dev
    ```
-   The application will be available at `http://localhost:5173`
+   The application will be available at `http://localhost:3000`
 
 ## 🧪 Testing
 
@@ -139,14 +138,14 @@ npx playwright test
 ## 📚 API Endpoints
 
 ### Authentication
-- `POST /api/login` - User login
-- `POST /api/users` - User registration
+- `POST /login` - User login
+- `POST /users` - User registration
 
 ### Notes
-- `GET /api/notes` - Get all notes (with pagination)
-- `POST /api/notes` - Create a new note
-- `PUT /api/notes/:id` - Update a note
-- `DELETE /api/notes/:id` - Delete a note
+- `GET /notes` - Get all notes (with pagination)
+- `POST /notes` - Create a new note
+- `PUT /notes/:id` - Update a note
+- `DELETE /notes/:id` - Delete a note
 
 ## 🔧 Available Scripts
 
@@ -170,8 +169,3 @@ npx playwright test
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-
-
-
-
