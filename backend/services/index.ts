@@ -1,5 +1,10 @@
-import Note from '../models/Note';
+import Note, { INote } from '../models/Note';
 import User from '../models/user';
+
+// Only the user who created a note may change or delete it
+const assertOwner = (note: INote, userId: string) => {
+  if (note.user?.toString() !== userId) throw new Error('Forbidden');
+};
 
 
 export const getAllNotes = async (page: number, limit: number) => {
@@ -42,7 +47,11 @@ export const createNote = async (title: string, content: string, userId: string)
   return await newNote.save();
 };
 
-export const updateNoteById = async (id: string, title: string, content: string) => {
+export const updateNoteById = async (id: string, title: string, content: string, userId: string) => {
+  const note = await Note.findById(id).exec();
+  if (!note) throw new Error('Note not found');
+  assertOwner(note, userId);
+
   const updatedNote = await Note.findByIdAndUpdate(id, { title, content }, { new: true })
     .populate('user', 'name email')
     .exec();
@@ -50,7 +59,11 @@ export const updateNoteById = async (id: string, title: string, content: string)
   return updatedNote;
 };
 
-export const deleteNoteById = async (id: string) => {
+export const deleteNoteById = async (id: string, userId: string) => {
+  const note = await Note.findById(id).exec();
+  if (!note) throw new Error('Note not found');
+  assertOwner(note, userId);
+
   const deletedNote = await Note.findByIdAndDelete(id).exec();
   if (!deletedNote) throw new Error('Note not found');
 };
@@ -65,26 +78,30 @@ export const getNoteByIndex = async (i: number) => {
   return notes[0];
 };
 
-export const updateNoteByIndex = async (i: number, title: string, content: string) => {
+export const updateNoteByIndex = async (i: number, title: string, content: string, userId: string) => {
   const notes = await Note.find()
     .sort({ _id: -1 })
     .skip(i)
     .limit(1)
     .exec();
   if (!notes || notes.length === 0) throw new Error('Note not found');
+
+  assertOwner(notes[0], userId);
 
   const updatedNote = await Note.findByIdAndUpdate(notes[0]._id, { title, content }, { new: true }).exec();
   if (!updatedNote) throw new Error('Note not found');
   return updatedNote;
 };
 
-export const deleteNoteByIndex = async (i: number) => {
+export const deleteNoteByIndex = async (i: number, userId: string) => {
   const notes = await Note.find()
     .sort({ _id: -1 })
     .skip(i)
     .limit(1)
     .exec();
   if (!notes || notes.length === 0) throw new Error('Note not found');
+
+  assertOwner(notes[0], userId);
 
   await Note.findByIdAndDelete(notes[0]._id).exec();
 };

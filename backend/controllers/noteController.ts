@@ -61,13 +61,15 @@ export const updateNoteById = async (req: Request, res: Response) => {
     return;
   }
   try {
-    const updatedNote = await noteService.updateNoteById(id, title, content);
+    const updatedNote = await noteService.updateNoteById(id, title, content, req.user!.id);
     const populatedNote = await updatedNote.populate('user', 'name email');
     res.status(200).json(populatedNote);
 
   } catch (err) {
     if ((err as Error).message === 'Note not found') {
       res.status(404).json({ message: 'Note not found' });
+    } else if ((err as Error).message === 'Forbidden') {
+      res.status(403).json({ message: 'You can only change your own notes' });
     } else {
       res.status(500).json({ message: 'Failed to update note' });
     }
@@ -76,11 +78,13 @@ export const updateNoteById = async (req: Request, res: Response) => {
 
 export const deleteNoteById = async (req: Request, res: Response) => {
   try {
-    await noteService.deleteNoteById(req.params.id);
+    await noteService.deleteNoteById(req.params.id, req.user!.id);
     res.status(204).send();
   } catch (err) {
     if ((err as Error).message === 'Note not found') {
       res.status(404).json({ message: 'Note not found' });
+    } else if ((err as Error).message === 'Forbidden') {
+      res.status(403).json({ message: 'You can only change your own notes' });
     } else {
       res.status(500).json({ message: 'Failed to delete note' });
     }
@@ -117,11 +121,13 @@ export const updateNoteByIndex = async (req: Request, res: Response) => {
     return;
   }
   try {
-    const updatedNote = await noteService.updateNoteByIndex(i, title, content);
+    const updatedNote = await noteService.updateNoteByIndex(i, title, content, req.user!.id);
     res.status(200).json(updatedNote);
   } catch (err) {
     if ((err as Error).message === 'Note not found') {
       res.status(404).json({ message: 'Note not found' });
+    } else if ((err as Error).message === 'Forbidden') {
+      res.status(403).json({ message: 'You can only change your own notes' });
     } else {
       res.status(500).json({ message: 'Failed to update note by index' });
     }
@@ -135,11 +141,13 @@ export const deleteNoteByIndex = async (req: Request, res: Response) => {
     return;
   }
   try {
-    await noteService.deleteNoteByIndex(i);
+    await noteService.deleteNoteByIndex(i, req.user!.id);
     res.status(204).send();
   } catch (err) {
     if ((err as Error).message === 'Note not found') {
       res.status(404).json({ message: 'Note not found' });
+    } else if ((err as Error).message === 'Forbidden') {
+      res.status(403).json({ message: 'You can only change your own notes' });
     } else {
       res.status(500).json({ message: 'Failed to delete note by index' });
     }

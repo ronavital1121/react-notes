@@ -144,8 +144,8 @@ npx playwright test
 ### Notes
 - `GET /notes` - Get all notes (with pagination)
 - `POST /notes` - Create a new note
-- `PUT /notes/:id` - Update a note
-- `DELETE /notes/:id` - Delete a note
+- `PUT /notes/:id` - Update a note (author only)
+- `DELETE /notes/:id` - Delete a note (author only)
 
 ## 🔧 Available Scripts
 

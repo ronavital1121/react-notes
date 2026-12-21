@@ -40,3 +40,12 @@ export const userExtractor: RequestHandler = (req, res, next) => {
   }
   next();
 };
+
+// Block the request unless a valid token was sent
+export const requireAuth: RequestHandler = (req, res, next) => {
+  if (!req.user) {
+    res.status(401).json({ message: 'User not authenticated' });
+    return;
+  }
+  next();
+};
