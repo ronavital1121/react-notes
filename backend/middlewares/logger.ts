@@ -4,6 +4,10 @@ import path from 'path';
 
 const logPath = path.join(process.cwd(), 'log.txt');
 
+// Never write passwords to the log, at any depth of the body
+const redact = (key: string, value: unknown) =>
+  key.toLowerCase().includes('password') ? '[REDACTED]' : value;
+
 export const logger = (req: Request, res: Response, next: NextFunction) => {
   const timestamp = new Date().toISOString();
   const method = req.method;
@@ -18,7 +22,7 @@ export const logger = (req: Request, res: Response, next: NextFunction) => {
     } else if (typeof req.body === 'string') {
       body = req.body;
     } else {
-      body = JSON.stringify(req.body);
+      body = JSON.stringify(req.body, redact);
     }
   } catch (e) {
     body = 'Unserializable Body';

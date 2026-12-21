@@ -3,10 +3,8 @@ import { RequestHandler } from 'express';
 
 export const tokenExtractor: RequestHandler = (req, res, next) => {
   const auth = req.get('authorization');
-  console.log('Authorization Header:', auth);
   if (auth?.toLowerCase().startsWith('bearer ')) {
     req.token = auth.substring(7);
-    console.log('Extracted Token:', req.token); 
   }
   return next();
 };
